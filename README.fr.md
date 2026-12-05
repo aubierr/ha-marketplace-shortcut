@@ -4,7 +4,7 @@
 
 # Marketplace Shortcut pour Home Assistant
 
-🇬🇧 [English](README.md) · 🇫🇷 Français
+[English](README.md) · Français · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Português (Brasil)](README.pt-BR.md) · [Svenska](README.sv.md) · [Dansk](README.da.md) · [Norsk](README.nb.md) · [Čeština](README.cs.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-Hans.md)
 
 Ajoute une entrée **Marketplace** dans la barre latérale de Home Assistant. Un chemin interne (ex. `/marketplace/browse`) ouvre directement la page dans Home Assistant.
 
@@ -36,9 +36,17 @@ La Marketplace intégrée remplace HACS. Cette intégration s'ajoute comme dép�
 
 - **Titre** et **icône** (`mdi:store` par défaut) de l'entrée dans la barre latérale.
 - **URL** de la marketplace.
-- **Mode d'ouverture** :
+- **Mode d'ouverture** (pour les URL externes) :
   - *iframe* : affiché dans Home Assistant (ne fonctionne que si le site autorise l'intégration en iframe ; un site en `http://` est bloqué si HA est en HTTPS).
-  - *nouvel onglet* : ouvre l'URL dans un nouvel onglet (à utiliser si le site refuse l'iframe).
+  - *Nouvel onglet du navigateur* : ouvre l'URL dans un nouvel onglet du navigateur (à utiliser si le site refuse l'iframe).
 - **Réservé aux administrateurs**.
 
 Tout est modifiable ensuite via le bouton **Configurer** de l'intégration. L'entrée de la barre latérale peut aussi être masquée par utilisateur dans le profil.
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
+
+## Traductions
+
+Les écrans de configuration sont traduits en 31 langues : anglais, français, allemand, espagnol, italien, portugais (PT/BR), néerlandais, polonais, russe, ukrainien, suédois, norvégien, danois, finnois, tchèque, slovaque, hongrois, roumain, bulgare, grec, turc, hébreu, arabe, chinois (simplifié/traditionnel), japonais, coréen, indonésien, vietnamien et catalan. Une traduction manque ou est incorrecte ? Les PR sont les bienvenues (`custom_components/marketplace_shortcut/translations/`).
