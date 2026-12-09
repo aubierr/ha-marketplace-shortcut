@@ -8,6 +8,7 @@ from homeassistant.components import frontend, panel_custom
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.loader import async_get_integration
 
 from .const import (
     CONF_ICON,
@@ -45,16 +46,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # iframe (it would nest the whole frontend), so navigate to it instead.
     if mode == MODE_NEW_TAB or url.startswith("/"):
         if not hass.data.get(_STATIC_KEY):
+            # Long-lived cache headers: the browser doesn't re-download the JS on
+            # every visit. The integration version in the module URL below busts
+            # the cache when the file changes.
             await hass.http.async_register_static_paths(
                 [
                     StaticPathConfig(
                         STATIC_URL,
                         str(Path(__file__).parent / "frontend"),
-                        cache_headers=False,
+                        cache_headers=True,
                     )
                 ]
             )
             hass.data[_STATIC_KEY] = True
+
+        version = (await async_get_integration(hass, DOMAIN)).version
 
         await panel_custom.async_register_panel(
             hass,
@@ -62,7 +68,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             frontend_url_path=PANEL_URL_PATH,
             sidebar_title=title,
             sidebar_icon=icon,
-            module_url=f"{STATIC_URL}/marketplace-redirect.js",
+            module_url=f"{STATIC_URL}/marketplace-redirect.js?v={version}",
             config={"url": url, "title": title},
             require_admin=require_admin,
             embed_iframe=False,

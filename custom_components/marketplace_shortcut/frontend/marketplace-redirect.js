@@ -3,9 +3,14 @@
 // - External URL -> opens a new browser tab
 class MarketplaceRedirect extends HTMLElement {
   set panel(panel) {
-    this._url = panel.config.url;
-    this._title = panel.config.title || "Marketplace";
-    this._render();
+    const url = panel.config.url;
+    const title = panel.config.title || "Marketplace";
+    // Home Assistant may set `panel` several times: only rebuild the DOM on change.
+    if (url !== this._url || title !== this._title) {
+      this._url = url;
+      this._title = title;
+      this._render();
+    }
     this._go();
   }
 
